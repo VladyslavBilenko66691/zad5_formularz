@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Zadanie 5 - Formularz i walidacja</title>
+
+<style>
+body{
+font-family: Arial;
+background:#f2f2f2;
+padding:40px;
+}
+
+form{
+max-width:500px;
+margin:auto;
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h2{
+text-align:center;
+}
+
+label{
+display:block;
+margin-top:15px;
+}
+
+input, textarea{
+width:100%;
+padding:10px;
+margin-top:5px;
+}
+
+button{
+margin-top:20px;
+padding:12px;
+width:100%;
+background:blue;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+.error{
+color:red;
+font-size:14px;
+margin-top:5px;
+}
+
+.success{
+color:green;
+margin-top:15px;
+text-align:center;
+font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<form id="form">
+<h2>Formularz kontaktowy</h2>
+
+<label>Imię:</label>
+<input type="text" id="name">
+<div class="error" id="nameError"></div>
+
+<label>Nazwisko:</label>
+<input type="text" id="surname">
+<div class="error" id="surnameError"></div>
+
+<label>E-mail:</label>
+<input type="text" id="email">
+<div class="error" id="emailError"></div>
+
+<label>Wiadomość:</label>
+<textarea id="message"></textarea>
+<div class="error" id="messageError"></div>
+
+<button type="submit">Wyślij</button>
+
+<div class="success" id="success"></div>
+
+</form>
+
+<script>
+document.getElementById("form").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+document.getElementById("nameError").innerText="";
+document.getElementById("surnameError").innerText="";
+document.getElementById("emailError").innerText="";
+document.getElementById("messageError").innerText="";
+document.getElementById("success").innerText="";
+
+let valid=true;
+
+let name=document.getElementById("name").value.trim();
+let surname=document.getElementById("surname").value.trim();
+let email=document.getElementById("email").value.trim();
+let message=document.getElementById("message").value.trim();
+
+let letters=/^[A-Za-zА-Яа-яĄąĆćĘęŁłŃńÓóŚśŹźŻż]+$/;
+let emailCheck=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+if(name===""){
+document.getElementById("nameError").innerText="Podaj imię";
+valid=false;
+}
+else if(!letters.test(name)){
+document.getElementById("nameError").innerText="Imię nie może zawierać cyfr";
+valid=false;
+}
+
+
+if(surname===""){
+document.getElementById("surnameError").innerText="Podaj nazwisko";
+valid=false;
+}
+else if(!letters.test(surname)){
+document.getElementById("surnameError").innerText="Nazwisko nie może zawierać cyfr";
+valid=false;
+}
+
+
+if(email===""){
+document.getElementById("emailError").innerText="Podaj e-mail";
+valid=false;
+}
+else if(!emailCheck.test(email)){
+document.getElementById("emailError").innerText="Niepoprawny e-mail";
+valid=false;
+}
+
+
+if(message===""){
+document.getElementById("messageError").innerText="Wpisz wiadomość";
+valid=false;
+}
+
+
+if(valid){
+document.getElementById("success").innerText=
+"Formularz został poprawnie wysłany!";
+document.getElementById("form").reset();
+}
+
+});
+</script>
+
+</body>
+</html>
